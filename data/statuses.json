@@ -9,9 +9,9 @@
           "kind": "release",
           "season": 4,
           "headline": "Season 4 premieres 9 July 2027",
-          "detail": "Apple’s UK announcement confirms the fourth season’s Apple TV premiere date.",
+          "detail": "Apple’s UK announcement confirms the final season’s Apple TV premiere date.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Apple TV Press UK",
@@ -30,9 +30,9 @@
           "kind": "outcome",
           "season": 4,
           "headline": "Season 4 is the planned conclusion",
-          "detail": "Apple renewed Silo through season four to finish adapting Hugh Howey’s trilogy. This is an announced ending, not a cancellation.",
+          "detail": "Apple renewed the series through season four to complete its adaptation of Hugh Howey’s trilogy. This is a planned ending, not a cancellation.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Apple TV Press",
@@ -46,9 +46,9 @@
           "kind": "production",
           "season": 4,
           "headline": "Season 4 filming wrapped in March 2026",
-          "detail": "Dark Horizons reproduced Apple’s 6 March 2026 filming-wrap announcement. This milestone does not establish the current post-production stage.",
+          "detail": "Dark Horizons reported the final season’s filming wrap on 6 March 2026. This dated milestone does not establish its current post-production status.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Dark Horizons",
@@ -67,9 +67,9 @@
           "kind": "production",
           "season": 3,
           "headline": "Season 3 filming was underway in August 2026",
-          "detail": "Adam Scott confirmed on August 25, 2026 that shooting had begun weeks earlier. This dated milestone does not establish the current production stage. No premiere date was announced; UK timing remains unverified.",
+          "detail": "On August 25, Adam Scott confirmed filming had begun weeks earlier. This dated milestone does not establish the current production stage. No premiere date was announced; UK timing remains unverified.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TheWrap / Adam Scott on Today",
@@ -85,7 +85,7 @@
           "headline": "Apple renewed Severance for season 3",
           "detail": "Apple officially announced the third-season renewal on March 21, 2025.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Apple TV Press",
@@ -103,10 +103,10 @@
           "id": "s2-production",
           "kind": "production",
           "season": 2,
-          "headline": "Season 2’s return to Albuquerque officially announced",
-          "detail": "On November 19, 2026, the New Mexico Film Office announced season 2’s return to Albuquerque. The announcement did not establish a filming start date or release window; UK timing remains unverified.",
+          "headline": "Season 2’s Albuquerque return officially announced",
+          "detail": "On November 19, 2026, the New Mexico Film Office announced season 2’s return to Albuquerque. It did not specify a filming start date or release window; UK timing remains unverified.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "New Mexico Film Office",
@@ -141,9 +141,9 @@
           "kind": "renewal",
           "season": 4,
           "headline": "Season 4 officially renewed",
-          "detail": "Prime Video confirmed Season 4 on November 24, 2026. No release date has been announced; UK timing remains unverified.",
+          "detail": "Prime Video confirmed Season 4 on November 24, 2026. No premiere date has been announced; UK release timing remains unverified.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "About Amazon",
@@ -156,19 +156,14 @@
           "id": "s4-pre-production",
           "kind": "production",
           "season": 4,
-          "headline": "Pre-production confirmed; filming planned for spring 2027",
-          "detail": "Amazon confirmed pre-production on November 24, 2026. Filming is planned for spring 2027 at Shepperton Studios in the UK; this is not evidence that shooting has begun.",
+          "headline": "Pre-production announced; filming planned for spring 2027",
+          "detail": "Amazon announced on November 24, 2026 that Season 4 was in pre-production, with filming planned for the following spring at Shepperton Studios in the UK. This does not establish that filming has begun.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "About Amazon",
               "url": "https://www.aboutamazon.com/news/entertainment/lord-of-the-rings-rings-of-power-season-4-prime-video",
-              "published_on": "2026-11-24"
-            },
-            {
-              "name": "TVLine",
-              "url": "https://www.tvline.com/2326868/lord-of-the-rings-rings-of-power-season-4-renewed-prime-video/",
               "published_on": "2026-11-24"
             }
           ]
@@ -206,7 +201,7 @@
           "headline": "Season 2 premieres January 14, 2027",
           "detail": "Netflix has announced the second season's return date. UK timing is unverified.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Netflix Tudum",
@@ -221,13 +216,29 @@
           }
         },
         {
+          "id": "s3-renewal",
+          "kind": "renewal",
+          "season": 3,
+          "headline": "Season 3 is commissioned",
+          "detail": "Netflix confirms that Seasons 2 and 3 were renewed in May 2024. No third-season release date is established by the consulted sources.",
+          "confidence": "confirmed",
+          "checked_on": "2026-12-08",
+          "sources": [
+            {
+              "name": "Netflix Tudum",
+              "url": "https://www.netflix.com/tudum/articles/3-body-problem-renewed",
+              "published_on": "2026-11-17"
+            }
+          ]
+        },
+        {
           "id": "s3-filming",
           "kind": "production",
           "season": 3,
           "headline": "Season 3 filming was nearing completion in November",
-          "detail": "November 16 reporting cited filming on November 13 and a crew wrap party, but did not establish that all filming had finished.",
+          "detail": "November 16 reporting cited filming on November 13 and a crew wrap party, without establishing that the entire shoot had finished.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "What's on Netflix",
@@ -241,30 +252,14 @@
           "kind": "outcome",
           "season": 3,
           "headline": "Season 3 is reported as the planned conclusion",
-          "detail": "Production reporting describes the third season as the final chapter, rather than a cancellation. No confirmed release date was established.",
+          "detail": "Production reporting describes the third season as the final chapter, rather than a cancellation.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "What's on Netflix",
               "url": "https://www.whats-on-netflix.com/news/3-body-problem-season-2-netflix-release-date-season-3-filming-update/",
               "published_on": "2026-11-16"
-            }
-          ]
-        },
-        {
-          "id": "s3-renewal",
-          "kind": "renewal",
-          "season": 3,
-          "headline": "Season 3 is commissioned",
-          "detail": "Netflix confirms that Seasons 2 and 3 were renewed in May 2024. No third-season release date is confirmed in the consulted sources.",
-          "confidence": "confirmed",
-          "checked_on": "2026-11-30",
-          "sources": [
-            {
-              "name": "Netflix Tudum",
-              "url": "https://www.netflix.com/tudum/articles/3-body-problem-renewed",
-              "published_on": "2026-11-17"
             }
           ]
         }
@@ -280,7 +275,7 @@
           "headline": "Season 3 renewed for 12 episodes",
           "detail": "Disney+ announced a twelve-episode third season on June 16, 2026.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Disney UK Press",
@@ -294,13 +289,13 @@
           "kind": "production",
           "season": 3,
           "headline": "Season 3 filming planned for March 2027",
-          "detail": "Radio Times reported on December 5 that Katherine Parkinson and Aidan Turner said filming would begin in March 2027. This is a future plan, not filming underway. No UK premiere date has been announced.",
+          "detail": "Radio Times reported on December 5 that Katherine Parkinson and Aidan Turner said filming would begin in March 2027. This remains a future plan, not filming underway. No UK premiere date has been announced.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Radio Times",
-              "url": "https://www.radiotimes.com/tv/drama/rivals-season-3-release-date",
+              "url": "https://www.radiotimes.com/tv/drama/rivals-season-3-release-date/",
               "published_on": "2026-12-05"
             }
           ]
@@ -336,13 +331,13 @@
           "kind": "release",
           "season": 2,
           "headline": "Season 2 premieres in March 2027",
-          "detail": "Paramount+ announced the month at New York Comic Con on October 10, 2026. No exact day was supplied; UK timing remains unverified.",
+          "detail": "Paramount+ announced the premiere month at New York Comic Con on October 10, 2026. No exact day was supplied; UK timing remains unverified.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Paramount Press Express",
-              "url": "https://www.paramountpressexpress.com/cbs-studios/shows/star-trek-starfleet-academy/releases/?view=113388-star-trek-beams-into-the-big-apple-to-celebrate-star-trek-starfleet-academy-and-60-years-of-the-iconic-franchise-at-new-york-comic-con",
+              "url": "https://www.paramountpressexpress.com/paramount-plus/shows/star-trek-starfleet-academy/releases/?view=113388-star-trek-beams-into-the-big-apple-to-celebrate-star-trek-starfleet-academy-and-60-years-of-the-iconic-franchise-at-new-york-comic-con",
               "published_on": "2026-10-10"
             }
           ],
@@ -359,7 +354,7 @@
           "headline": "Series ends after season 2",
           "detail": "Paramount+'s official cancellation FAQ confirms that the forthcoming second season will be the last.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Paramount+",
@@ -373,9 +368,9 @@
           "kind": "production",
           "season": 2,
           "headline": "Season 2 filming wrapped in February 2026",
-          "detail": "Paramount+'s October 12 update confirms the February filming wrap, without identifying the current post-production stage.",
+          "detail": "Paramount+'s October 12, 2026 update confirms the February filming wrap but does not identify a current post-production stage.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Paramount+",
@@ -393,15 +388,15 @@
           "id": "s5-window",
           "kind": "release",
           "season": 5,
-          "headline": "Final season reported for 2027",
-          "detail": "TrekCore reports a 2027 return on Paramount+. No month or day is established; UK timing remains unverified.",
-          "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "headline": "Season 5 confirmed for 2027",
+          "detail": "Paramount confirms a 2027 return on Paramount+. No month or day is announced; UK timing remains unverified.",
+          "confidence": "confirmed",
+          "checked_on": "2026-12-08",
           "sources": [
             {
-              "name": "TrekCore",
-              "url": "https://blog.trekcore.com/2026/07/star-trek-strange-new-worlds-season-4-episode-titles/",
-              "published_on": "2026-07-15"
+              "name": "Paramount Press Express",
+              "url": "https://www.paramountpressexpress.com/paramount-plus/releases/?view=113170-star-trek-boldly-celebrates-60-years-on-sept-8",
+              "published_on": null
             }
           ],
           "release": {
@@ -411,34 +406,34 @@
           }
         },
         {
+          "id": "final-season",
+          "kind": "outcome",
+          "season": 5,
+          "headline": "Season 5 will conclude the series",
+          "detail": "Paramount identifies the forthcoming fifth season as the show's final season.",
+          "confidence": "confirmed",
+          "checked_on": "2026-12-08",
+          "sources": [
+            {
+              "name": "Paramount Press Express",
+              "url": "https://www.paramountpressexpress.com/paramount-plus/releases/?view=113170-star-trek-boldly-celebrates-60-years-on-sept-8",
+              "published_on": null
+            }
+          ]
+        },
+        {
           "id": "s5-post-production",
           "kind": "production",
           "season": 5,
           "headline": "Season 5 was in post-production in July 2026",
-          "detail": "TrekCore reported post-production on July 15, 2026. This dated milestone does not establish whether work is now complete.",
+          "detail": "TrekCore reported post-production on July 15, 2026. That milestone does not establish whether work is now complete.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TrekCore",
               "url": "https://blog.trekcore.com/2026/07/star-trek-strange-new-worlds-season-4-episode-titles/",
               "published_on": "2026-07-15"
-            }
-          ]
-        },
-        {
-          "id": "final-season",
-          "kind": "outcome",
-          "season": 5,
-          "headline": "Renewed fifth season will conclude the series",
-          "detail": "Paramount+ confirms that the renewed fifth season will contain six episodes and be the show's last.",
-          "confidence": "confirmed",
-          "checked_on": "2026-12-07",
-          "sources": [
-            {
-              "name": "Paramount+",
-              "url": "https://www.paramountplus.com/sneak-peak/star-trek-strange-new-worlds-season-4/",
-              "published_on": "2026-09-28"
             }
           ]
         }
@@ -452,9 +447,9 @@
           "kind": "release",
           "season": 2,
           "headline": "Season 2 reportedly targets February 2027.",
-          "detail": "A December 3 report cited February 2027 on director Andrea Harkin’s website. HBO had not confirmed the month; no exact day or UK timing was verified.",
+          "detail": "A December 3 report cited director Andrea Harkin’s website. HBO had not confirmed the month; no exact day or UK timing was verified.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Redanian Intelligence",
@@ -472,11 +467,16 @@
           "id": "aknights7k-s2-filming-wrapped-2026",
           "kind": "production",
           "season": 2,
-          "headline": "Season 2 filming was reported complete.",
-          "detail": "Redanian Intelligence reported on December 3, 2026 that filming had already wrapped, without specifying the completion date or confirming a post-production stage.",
+          "headline": "Season 2 filming reportedly wrapped in August 2026.",
+          "detail": "Radio Times reported the August wrap on September 17. The December 3 report also described filming as complete; neither establishes a specific current post-production stage.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
+            {
+              "name": "Radio Times",
+              "url": "https://www.radiotimes.com/tv/fantasy/knight-of-the-seven-kingdoms-season-2-release-window-confirmed-newsupdate/",
+              "published_on": "2026-09-17"
+            },
             {
               "name": "Redanian Intelligence",
               "url": "https://redanianintelligence.com/2026/12/03/a-knight-of-the-seven-kingdoms-season-2-release-date-revealed/",
@@ -485,18 +485,18 @@
           ]
         },
         {
-          "id": "aknights7k-s2-renewal-2025",
+          "id": "aknights7k-s2-renewal",
           "kind": "renewal",
           "season": 2,
-          "headline": "HBO renewed the series for Season 2.",
-          "detail": "HBO announced the renewal on November 20, 2025, before the series premiered.",
-          "confidence": "confirmed",
-          "checked_on": "2026-11-30",
+          "headline": "The series has been renewed for Season 2.",
+          "detail": "Radio Times reported the renewal and the forthcoming second season. The original HBO announcement could not be retrieved during this check.",
+          "confidence": "reported",
+          "checked_on": "2026-12-08",
           "sources": [
             {
-              "name": "TheWrap",
-              "url": "https://www.thewrap.com/house-of-the-dragon-knight-of-the-seven-kingdoms-renewed-hbo/",
-              "published_on": "2025-11-20"
+              "name": "Radio Times",
+              "url": "https://www.radiotimes.com/tv/fantasy/knight-of-the-seven-kingdoms-season-2-release-window-confirmed-newsupdate/",
+              "published_on": "2026-09-17"
             }
           ]
         }
@@ -510,14 +510,14 @@
           "kind": "release",
           "season": 4,
           "headline": "Season 4 is slated for 2028",
-          "detail": "The next season is slated for HBO in the US in 2028. No exact premiere date is announced; UK timing is unverified.",
+          "detail": "HBO's US release window is 2028; no exact premiere date is announced. UK timing is unverified.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TVLine",
               "url": "https://www.tvline.com/2089315/house-of-the-dragon-ending-final-season-4-hbo/",
-              "published_on": null
+              "published_on": "2026-01-30"
             }
           ],
           "release": {
@@ -531,14 +531,14 @@
           "kind": "renewal",
           "season": 4,
           "headline": "Season 4 has been renewed",
-          "detail": "TVLine reconfirmed that HBO formally renewed the fourth season in November 2025.",
+          "detail": "TVLine reports that HBO formally renewed the fourth season in November 2025.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TVLine",
               "url": "https://www.tvline.com/2089315/house-of-the-dragon-ending-final-season-4-hbo/",
-              "published_on": null
+              "published_on": "2026-01-30"
             }
           ]
         },
@@ -547,14 +547,14 @@
           "kind": "outcome",
           "season": 4,
           "headline": "Season 4 is the planned final season",
-          "detail": "HBO chief Casey Bloys confirmed that the fourth season is intended to conclude the series: a planned ending, not a cancellation.",
+          "detail": "HBO chief Casey Bloys confirmed that season 4 is intended to conclude the series: a planned ending, not a cancellation.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TVLine",
               "url": "https://www.tvline.com/2089315/house-of-the-dragon-ending-final-season-4-hbo/",
-              "published_on": null
+              "published_on": "2026-01-30"
             }
           ]
         },
@@ -563,9 +563,9 @@
           "kind": "production",
           "season": 4,
           "headline": "Filming is planned for spring 2027",
-          "detail": "In September 2026, Olivia Cooke said filming would start the following spring. This is a planned start, not confirmation that filming is underway.",
+          "detail": "In September 2026, Olivia Cooke said filming would begin the following spring. This is a planned start, not confirmation that filming is underway.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Radio Times",
@@ -584,14 +584,14 @@
           "kind": "release",
           "season": 3,
           "headline": "Season 3 is expected in 2027",
-          "detail": "September 2026 reporting places the HBO series' return in 2027, without an exact premiere date. UK timing remains unverified.",
+          "detail": "September 2026 reporting attributes the 2027 target to HBO executive Casey Bloys. No exact premiere date was announced; UK timing remains unverified.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
-              "name": "Radio Times",
-              "url": "https://www.radiotimes.com/tv/sci-fi/the-last-of-us-final-season-3-hbo-newsupdate/",
-              "published_on": "2026-09-16"
+              "name": "TV Insider",
+              "url": "https://www.tvinsider.com/1185642/the-last-of-us-season-3-renewed-premiere-date-trailer-cast-plot-hbo/",
+              "published_on": "2026-09-26"
             }
           ],
           "release": {
@@ -604,10 +604,10 @@
           "id": "the-last-of-us-s3-filming",
           "kind": "production",
           "season": 3,
-          "headline": "Gabriel Luna estimated filming would run until March 2027",
-          "detail": "In a November 19, 2026 interview report, Luna said filming had begun in March 2026 and probably would not finish until March 2027. This is an estimated wrap, not confirmation of completion.",
+          "headline": "Gabriel Luna estimated filming would continue until March 2027",
+          "detail": "In an interview reported November 19, 2026, Luna said filming had begun in March 2026 and probably would not finish until March 2027. This was an estimate, not confirmation of a completed shoot.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Radio Times",
@@ -620,10 +620,10 @@
           "id": "the-last-of-us-s3-planned-ending",
           "kind": "outcome",
           "season": 3,
-          "headline": "HBO boss describes season 3 as the planned ending",
-          "detail": "In September 2026, Casey Bloys said he believed Craig Mazin had planned season 3 as the final season. His qualified statement indicates a planned conclusion, not a cancellation.",
+          "headline": "HBO boss indicates season 3 is the planned ending",
+          "detail": "In September 2026, Casey Bloys said he believed Craig Mazin had planned season 3 as the final season. His qualified statement indicates an intended conclusion, not a cancellation announcement.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Radio Times",
@@ -637,9 +637,9 @@
           "kind": "renewal",
           "season": 3,
           "headline": "HBO renewed The Last of Us for season 3",
-          "detail": "HBO programming executive Francesca Orsi confirmed the third-season continuation in the network's renewal statement.",
+          "detail": "HBO programming executive Francesca Orsi's renewal statement confirmed that the series would continue for a third season.",
           "confidence": "confirmed",
-          "checked_on": "2026-11-30",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "TV Insider",
@@ -658,14 +658,14 @@
           "kind": "production",
           "season": 2,
           "headline": "Season 2 filming reportedly wrapped",
-          "detail": "A late-2026 report attributed the filming wrap to Babou Ceesay’s social announcement. No premiere date was verified, including UK timing.",
+          "detail": "An October 31, 2026 report attributed the filming wrap to actor Babou Ceesay’s social announcement. No premiere date was verified; UK release timing remains unverified.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Weyland Uplink",
               "url": "https://weylanduplink.com/news/alien-earth-season-2-has-officially-wrapped-filming",
-              "published_on": null
+              "published_on": "2026-10-31"
             }
           ]
         },
@@ -674,9 +674,9 @@
           "kind": "renewal",
           "season": 2,
           "headline": "FX renewed Alien: Earth for Season 2",
-          "detail": "FX ordered a second season, with chairman John Landgraf and creator Noah Hawley publicly acknowledging the next installment.",
+          "detail": "FX chairman John Landgraf and creator Noah Hawley publicly acknowledged the second season in statements accompanying the renewal news in November 2025.",
           "confidence": "confirmed",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Variety Australia",
@@ -695,9 +695,9 @@
           "kind": "outcome",
           "season": 1,
           "headline": "Planned as a limited series; no second season announced",
-          "detail": "Amazon identifies the show as a limited series. ELLE reports that creator Silka Luisa designed a complete one-season story. No season 2 renewal, filming or release announcement was found as of December 7, 2026; this is a planned conclusion, not an announced cancellation.",
+          "detail": "Amazon identifies the eight-episode show as a limited series. ELLE reports that creator Silka Luisa intended a complete one-season story. No season 2 renewal, filming or release announcement was found as of December 8, 2026. This is a planned conclusion, not an announced cancellation.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "Amazon",
@@ -721,9 +721,9 @@
           "kind": "release",
           "season": 4,
           "headline": "Season 4 is planned for the first half of 2027",
-          "detail": "HBO chief Casey Bloys stated the window in an interview with Deadline, as reported by The Direct. This concerns the US HBO Max release; UK timing is unverified.",
+          "detail": "Casey Bloys gave this window in a Deadline interview, as reported by The Direct. It concerns the US HBO Max release; UK timing is unverified.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "The Direct",
@@ -738,17 +738,54 @@
           }
         },
         {
+          "id": "the-white-lotus-s4-filming-wrapped",
+          "kind": "production",
+          "season": 4,
+          "headline": "Season 4 has finished filming",
+          "detail": "In an interview reported on December 7, 2026, Casey Bloys said filming had finished. Editing and delivery remained ahead; he did not give a wrap date.",
+          "confidence": "reported",
+          "checked_on": "2026-12-08",
+          "sources": [
+            {
+              "name": "TV Insider",
+              "url": "https://www.tvinsider.com/1307559/the-white-lotus-ending-all-star-final-season/",
+              "published_on": "2026-12-07"
+            }
+          ]
+        },
+        {
           "id": "the-white-lotus-s4-renewal",
           "kind": "renewal",
           "season": 4,
           "headline": "HBO renewed the series for Season 4",
-          "detail": "The fourth-season renewal was announced in January 2025, before Season 3 premiered.",
+          "detail": "The Direct reports that the renewal came in January 2025, before Season 3 premiered.",
           "confidence": "reported",
-          "checked_on": "2026-12-07",
+          "checked_on": "2026-12-08",
           "sources": [
             {
               "name": "The Direct",
               "url": "https://thedirect.com/article/white-lotus-season-4-release-window-casey-bloys",
+              "published_on": null
+            }
+          ]
+        }
+      ]
+    },
+    "152957": {
+      "lead": "season-2-post-production",
+      "facts": [
+        {
+          "id": "season-2-post-production",
+          "kind": "production",
+          "season": 2,
+          "headline": "Season 2 reported in post-production",
+          "detail": "Production List's November 15, 2026 update listed Season 2 in post-production and stated that principal photography had finished. This is not a premiere announcement; UK timing remains unverified.",
+          "confidence": "reported",
+          "checked_on": "2026-12-08",
+          "sources": [
+            {
+              "name": "Film & Television Industry Alliance — Production List",
+              "url": "https://www.productionlist.com/production/dune-prophecy-season-2",
               "published_on": null
             }
           ]
