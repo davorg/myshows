@@ -21,8 +21,12 @@ def object_schema(properties):
 
 STRING = {"type": "string"}
 SOURCE = object_schema({"name": STRING, "url": STRING, "published_on": {"type": ["string", "null"]}})
+DROP = object_schema({"date": STRING, "episodes": {"type": "array", "items": {"type": "integer", "minimum": 1}, "maxItems": 100}})
+SCHEDULE = object_schema({"region": {"type": "string", "pattern": "^[A-Z]{2}$"},
+                          "drops": {"type": "array", "items": DROP, "minItems": 1, "maxItems": 100}})
 RELEASE = object_schema({"precision": {"type": "string", "enum": ["day", "month", "year", "window"]},
-                         "value": STRING, "region": STRING})
+                         "value": STRING, "region": STRING,
+                         "schedules": {"type": "array", "items": SCHEDULE}})
 FACT = object_schema({"id": STRING, "kind": {"type": "string", "enum": ["renewal", "production", "release", "outcome"]},
                       "season": {"type": "integer"}, "headline": STRING, "detail": STRING,
                       "confidence": {"type": "string", "enum": ["confirmed", "reported"]},
@@ -61,6 +65,16 @@ non-release facts. If no reliable evidence exists return empty facts and null le
 Keep the research bounded: at most TWO search calls and THREE open_page calls. Reserve the remaining
 budget for the JSON answer. Return fewer supported facts rather than searching indefinitely. You do not
 need to find every production stage; one official next-season renewal or release announcement is useful.
+For the requested calendar_regions, also capture explicit episode-drop dates in release.schedules.
+Use ISO two-letter regions (GB for the UK). Only include a regional schedule when confirmed sources
+explicitly support release in that region on those exact calendar dates. Do not treat a US date, a global
+announcement without verified local timing, or 'UK timing unverified' as a GB schedule. Use schedules: []
+when no such evidence exists, including all reported or imprecise releases. Never extrapolate weekly
+episodes, infer a finale date or convert timezones without evidence. Each drop lists its exact date and
+the supported episode numbers; use episodes: [] for a confirmed season release with no verified episode
+breakdown. Include the premiere and later scheduled batches independently when the sources specify them.
+Keep previously verified dates/episodes consistent unless newer evidence changes them. Every drop must
+be supported by that fact's cited sources opened in this request. These are schedules, not airing guesses.
 """
 
 
@@ -150,7 +164,7 @@ def parse_research(response, trakt_id, today, warnings=None):
 
 
 class Researcher:
-    def __init__(self, model=DEFAULT_MODEL, api_key=None, opener=None, on_response=None):
+    def __init__(self, model=DEFAULT_MODEL, api_key=None, opener=None, on_response=None, calendar_regions=("GB",)):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
         if not self.api_key:
             raise AppError("Set OPENAI_API_KEY locally before researching production updates. Use --dry-run to preview without a key.")
@@ -158,13 +172,15 @@ class Researcher:
         self.opener = opener or build_opener(NoRedirect())
         self.on_response = on_response
         self.warnings = []
+        self.calendar_regions = list(calendar_regions)
 
     def research(self, show, previous=None):
         self.warnings = []
         today = date.today()
         # Send only public identity and prior public facts: no viewing history or Trakt credentials.
         context = {"as_of": today.isoformat(), "title": show["title"], "year": show["year"],
-                   "trakt_id": show["ids"]["trakt"], "trakt_url": show["url"], "previous_facts": previous}
+                   "trakt_id": show["ids"]["trakt"], "trakt_url": show["url"], "previous_facts": previous,
+                   "calendar_regions": self.calendar_regions}
         payload = {"model": self.model, "store": False, "instructions": INSTRUCTIONS,
                    "reasoning": {"effort": "low"},
                    "input": json.dumps(context, ensure_ascii=False),

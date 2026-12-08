@@ -59,22 +59,17 @@ Review changes to `data/watchlist.json` and `data/statuses.json`, commit and pus
 
 [Refresh production information](../.github/workflows/refresh-production.yml) runs `scripts/refresh-production` with the default GPT-6.1 Sol model, reading the committed public watchlist. It can be started manually from Actions on `main`. It does not refresh Trakt or need Trakt credentials.
 
-The weekly schedule is prepared for **Monday at 03:17 UTC** (`17 3 * * 1`), with both schedule lines **commented out**. To enable it:
+The weekly schedule is enabled for **Monday at 03:17 UTC** (`17 3 * * 1`). Both scheduled and manual runs require the repository Actions secret `OPENAI_API_KEY`; without it the workflow stops before making research requests. GitHub schedules use UTC here and may start later when runners are busy.
 
-1. Add a repository Actions secret named `OPENAI_API_KEY` in Settings → Secrets and variables → Actions.
-2. Uncomment `schedule:` and its `cron` line in `.github/workflows/refresh-production.yml`, then commit and push.
+Unlike the local utility, this workflow publishes validated research automatically. The shared publisher runs tests and an offline build, commits only changed `data/statuses.json` as `github-actions[bot]`, and pushes to `main`. It requests a Pages build after every research run, including when source data is unchanged, to regenerate the release calendar and remove passed dates. No-change runs create no empty commit. Both refresh jobs use the same concurrency group, preventing overlapping Trakt/production refreshes. The publisher rebases on current `main` before pushing; conflicts or push failures stop publication rather than overwrite remote work. Repository branch rules must allow the bot to push.
 
-A manual run also needs that secret; without it the workflow stops before making research requests. Adding the secret alone leaves the schedule disabled. GitHub schedules use UTC here and may start later when runners are busy.
-
-Unlike the local utility, this workflow publishes validated research automatically when its saved data changes. The shared publisher runs tests and an offline build, commits only `data/statuses.json` as `github-actions[bot]`, and pushes to `main`. Both refresh jobs use the same concurrency group, preventing overlapping Trakt/production refreshes. The publisher rebases on current `main` before pushing; conflicts or push failures stop publication rather than overwrite remote work. Repository branch rules must allow the bot to push.
-
-The job requests `contents: write` for those data commits and `actions: write` to dispatch the existing Pages workflow. An ordinary push made with `GITHUB_TOKEN` does not start another workflow, so successful changed-data pushes explicitly dispatch `pages.yml` on `main`. No changes means no commit or deployment request. See [GitHub's token-trigger behavior](https://docs.github.com/en/actions/concepts/security/github_token).
+The job requests `contents: write` for those data commits and `actions: write` to dispatch the existing Pages workflow. An ordinary push made with `GITHUB_TOKEN` does not start another workflow, so the publisher explicitly dispatches `pages.yml` on `main`. Production refresh passes `--rebuild-unchanged`; Trakt keeps its changed-data-only behaviour. See [GitHub's token-trigger behavior](https://docs.github.com/en/actions/concepts/security/github_token).
 
 If research partially fails, the workflow validates and saves successful updates while retaining failed shows' previous facts/dates, then marks the run failed so the failure remains visible. Invalid data or failing tests prevent the data commit and deployment request. Private response diagnostics stay on the runner; neither they nor credentials are committed or uploaded. The existing Pages workflow separately reports deployment success or failure.
 
 ## GitHub Actions Trakt refresh
 
-[Refresh Trakt progress](../.github/workflows/refresh-trakt.yml) runs every six hours, at **00:41, 06:41, 12:41 and 18:41 UTC** (`41 */6 * * *`), and supports manual runs on `main`. It refreshes Following and watched progress, then publishes changes to `data/watchlist.json`. The production schedule remains separately commented out.
+[Refresh Trakt progress](../.github/workflows/refresh-trakt.yml) runs every six hours, at **00:41, 06:41, 12:41 and 18:41 UTC** (`41 */6 * * *`), and supports manual runs on `main`. It refreshes Following and watched progress, then publishes changes to `data/watchlist.json`. Production runs on its separate weekly schedule.
 
 This needs a dedicated **`trakt-refresh` GitHub environment**, with two environment secrets:
 
@@ -124,11 +119,11 @@ As with production research, partial success can publish validated retained/new 
 
 ## When refreshes rebuild the website
 
-Both refresh workflows call [the same publication helper](../.github/scripts/publish-refresh.sh). It checks its one allowed public JSON input before running tests or building. No file change means **no website build, data commit or Pages dispatch**. Changed data must pass tests and an offline build before publication.
+Both refresh workflows call [the same publication helper](../.github/scripts/publish-refresh.sh). It checks its one allowed public JSON input before running tests or building. Trakt skips publication when data is unchanged. Production uses `--rebuild-unchanged` to regenerate the calendar after every research run, without an empty data commit. Publication must pass tests and an offline build.
 
-Successful last-check times count as changes, as requested, even when episode counts or status headlines are unchanged. Publishing those times prevents recently checked shows from being labelled as stale. Failed refreshes never advance successful-check dates. A repeated failure with identical retained data/failure indicators needs no new build.
+Successful last-check times count as changes, as requested, even when episode counts or status headlines are unchanged. Publishing those times prevents recently checked shows from being labelled as stale. Failed refreshes never advance successful-check dates. After a research failure, the calendar can still be rebuilt from retained evidence without making that evidence appear freshly checked.
 
-The helper explicitly dispatches Pages after a successful changed-data push. Both refreshed files are read by that build; the public site needs no refresh credentials. Runner delays can shift actual execution times from the UTC schedules.
+The helper explicitly dispatches Pages after a successful changed-data push. Both refreshed files and the calendar configuration are read by that build; the public site needs no refresh credentials. Runner delays can shift actual execution times from the UTC schedules.
 
 ## Why research rather than just TMDB?
 

@@ -16,6 +16,7 @@ Each show record contains a list of independent `facts` and a `lead` identifying
 - `checked_on`: the date this evidence was actually reviewed, not the latest export date.
 - `sources`: one or more source names, HTTPS URLs and publication dates where known. Unknown publication dates are `null`.
 - For releases, `release` contains `precision` (`day`, `month`, `year` or `window`), the original `value`, and the announced `region`.
+- Releases may also contain `schedules`: explicit regional episode-drop dates used by the subscription calendar. Each schedule has an ISO two-letter `region` (`GB` for the UK) and `drops`, each containing an exact `date` and a list of `episodes`. An empty episode list means a confirmed season release whose episode breakdown is unknown. Older records without this field remain valid but do not supply calendar dates.
 
 Example: Rivals has a season-two return-date assertion and a separate season-three renewal assertion. Starfleet Academy has a forthcoming season-two window, a cancellation outcome, and a dated post-production milestone. None of these facts overwrites another merely because it is a different kind of status.
 
@@ -32,6 +33,26 @@ When sources conflict, compare their dates and authority, retain the evidence ne
 Confirmed releases with an exact date from today through the next 30 days take headline priority over the stored lead. The earliest such date wins, so an imminent season-three premiere stays prominent even when season four is being developed. This rule runs when building the dashboard and when saving merged research updates, including release facts retained from earlier checks. Other facts remain in the source details. Month/year/window announcements keep their original precision and do not become invented imminent dates; reported or passed releases are not automatically promoted. Prioritising a headline never advances an evidence-check date or implies streaming availability.
 
 Only advance `checked_on` after reviewing the evidence. Editing styling, syncing Trakt or rebuilding the page must not make old status evidence look newly verified. Status checks older than 30 days are flagged in the browser; Trakt progress retains its separate 24-hour indicator. Neither threshold asserts that the underlying facts have changed.
+
+## Calendar eligibility
+
+Calendar entries require a `confirmed` release with `day` precision and a matching explicitly verified regional schedule. Reported dates, month/year/windows and release descriptions such as “UK timing unverified” do not qualify on their own. The research prompt asks for the feed's configured region and returns an empty schedule list when local timing cannot be verified. Do not infer UK dates from US dates, or manufacture a weekly recurrence from a season premiere.
+
+For example, this release permits one season-release entry and a separately evidenced later episode batch:
+
+```json
+{
+  "precision": "day",
+  "value": "2027-03-01",
+  "region": "UK",
+  "schedules": [{"region": "GB", "drops": [
+    {"date": "2027-03-01", "episodes": []},
+    {"date": "2027-03-08", "episodes": [3, 4]}
+  ]}]
+}
+```
+
+This is illustrative data. Both dates and episode numbers must be supported by that fact's sources. Numbers must be positive and unique within a regional schedule; invalid dates, duplicate region schedules and dates that only specify a month are rejected. A subsequent release update with an empty schedule removes its former calendar dates. Equally recent conflicting dates for the same drop are omitted rather than guessed.
 
 ## Update and publish
 

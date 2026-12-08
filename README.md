@@ -32,6 +32,8 @@ Start with a smaller usable version of the planned dashboard:
 
 UK streaming integration and richer production timelines can follow. Basic status information must be present in the MVP. The availability investigation can proceed alongside this work without blocking it.
 
+The dashboard also publishes a [subscription calendar](docs/dashboard.md#release-calendar) of confirmed exact-day UK episode drops. Its stable UUID filename and region are configured independently in `data/calendar.json`, ready for future per-user feeds. Only explicitly sourced regional schedules qualify; no weekly recurrence or date is inferred from a broad release window.
+
 ### MVP boundaries
 
 No real-time notifications, no replacement for Trakt's watched-history management, no billing integration and no requirement to track active streaming subscriptions. The command-line integration uses Python 3.11+ and SQLite. GitHub Actions builds the static HTML/CSS/JavaScript dashboard from a public watchlist snapshot and publishes it to GitHub Pages. This project no longer uses OpenAI Sites for deployment.
@@ -103,9 +105,9 @@ Investigate Trakt access ([#3](https://github.com/davorg/myshows/issues/3)) and 
 
 The public test is hosted at [davorg.dev/myshows](https://davorg.dev/myshows/). The [Pages workflow](.github/workflows/pages.yml) tests pull requests and deploys pushes to `main` or manual runs. It builds from the committed, public [watchlist snapshot](data/watchlist.json) and sourced status file, with no Trakt credentials or SQLite database in Actions. The published page has no refresh or configuration endpoint.
 
-The separate [production-refresh workflow](.github/workflows/refresh-production.yml) researches with GPT-6.1 Sol, saves validated status updates and dispatches Pages publication. Its Monday 03:17 UTC schedule is commented out until `OPENAI_API_KEY` is added as a repository Actions secret. Manual runs are available; see [the setup and enabling instructions](docs/maintenance.md#github-actions-production-refresh).
+The separate [production-refresh workflow](.github/workflows/refresh-production.yml) researches with GPT-6.1 Sol, saves validated status updates and dispatches Pages publication. It runs on Mondays at 03:17 UTC using the `OPENAI_API_KEY` repository Actions secret, and republishes the release calendar after every research run. Manual runs are available; see [the setup and enabling instructions](docs/maintenance.md#github-actions-production-refresh).
 
-The [Trakt-refresh workflow](.github/workflows/refresh-trakt.yml) runs every six hours at 00:41, 06:41, 12:41 and 18:41 UTC. It waits for credentials in a dedicated `trakt-refresh` environment and persists rotating OAuth tokens there. Both refresh workflows rebuild and publish only when their public data changes, including successful check timestamps. See [Trakt Actions setup](docs/maintenance.md#github-actions-trakt-refresh) for the two required environment secrets.
+The [Trakt-refresh workflow](.github/workflows/refresh-trakt.yml) runs every six hours at 00:41, 06:41, 12:41 and 18:41 UTC. It waits for credentials in a dedicated `trakt-refresh` environment and persists rotating OAuth tokens there. Trakt rebuilds when its public data changes, including successful check timestamps. Production also rebuilds after unchanged research runs to keep the calendar current. See [Trakt Actions setup](docs/maintenance.md#github-actions-trakt-refresh) for the two required environment secrets.
 
 SQLite persists the latest successfully retrieved Trakt information locally. `scripts/refresh-shows` refreshes it and exports public viewing-progress fields to `data/watchlist.json`; commit and push that file to publish updated progress. `scripts/refresh-production` researches sourced assertions in `data/statuses.json`, retaining previous successful facts on failure. Firebase remains an option if later requirements need a hosted database. Refresh failures preserve original successful-update timestamps and values; an explicitly empty successful response is distinct from an unsuccessful retrieval.
 
@@ -113,6 +115,6 @@ The command-line integration has automated tests using synthetic API responses. 
 
 ## Status
 
-The owner has verified the live Trakt integration. The dashboard reads the curated Following list and includes sourced status headlines, progress, aired-unwatched counts, search, progress/status filters and sorting. Its modernist layout uses sans-serif typography, flat colour blocks and bold headings. GitHub Actions tests and publishes changes automatically. Local utilities refresh Trakt, research production announcements and rebuild the website independently. Six-hourly Trakt refresh awaits its environment credentials; weekly production research is prepared with its schedule disabled. UK streaming integration remains future work.
+The owner has verified the live Trakt integration. The dashboard reads the curated Following list and includes sourced status headlines, progress, aired-unwatched counts, search, progress/status filters and sorting. Its modernist layout uses sans-serif typography, flat colour blocks and bold headings. GitHub Actions tests and publishes changes automatically. Local utilities refresh Trakt, research production announcements and rebuild the website independently. Six-hourly Trakt refresh and weekly production research publish the saved dashboard and calendar. UK streaming integration remains future work.
 
 My Shows uses Trakt but is not endorsed or certified by Trakt.

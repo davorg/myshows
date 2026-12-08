@@ -22,7 +22,18 @@
           "release": {
             "precision": "day",
             "value": "2027-07-09",
-            "region": "UK"
+            "region": "UK",
+            "schedules": [
+              {
+                "region": "GB",
+                "drops": [
+                  {
+                    "date": "2027-07-09",
+                    "episodes": []
+                  }
+                ]
+              }
+            ]
           }
         },
         {

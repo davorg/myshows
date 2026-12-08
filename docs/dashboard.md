@@ -11,7 +11,7 @@ python3 -m myshows build --snapshot data/watchlist.json
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 ```
 
-Open `http://127.0.0.1:8000`. The public-snapshot build works in a clean checkout without Trakt credentials, a SQLite cache or network access. `build --list following` remains available when building directly from a local private cache; replace `following` with the actual list slug/ID if different. Use `--output /path/to/public-directory` to choose another output folder. It rejects the private state directory, its ancestors/descendants, and output folders containing unrelated files. Only the five dashboard files are exported: HTML, CSS, JavaScript, `robots.txt` and the sharing image.
+Open `http://127.0.0.1:8000`. The public-snapshot build works in a clean checkout without Trakt credentials, a SQLite cache or network access. `build --list following` remains available when building directly from a local private cache; replace `following` with the actual list slug/ID if different. Use `--output /path/to/public-directory` to choose another output folder. It rejects the private state directory, its ancestors/descendants, and output folders containing unrelated files. Only six public files are exported: HTML, CSS, JavaScript, `robots.txt`, the sharing image and the UUID-named ICS calendar.
 
 Serve **only `site/dist`**, rather than the repository root. The source assets live in `myshows/web/`; the exporter is `myshows/dashboard.py`. Generated assets are ignored by Git. The committed `data/watchlist.json` contains only the public viewing-progress fields already shown on the dashboard; it is not a private backup. The deployed snapshot is public; no Trakt credentials, account identifiers, list notes, raw API URLs or error bodies are exported.
 
@@ -39,19 +39,35 @@ scripts/refresh-production
 scripts/rebuild-site
 ```
 
-The [maintenance guide](maintenance.md) explains each independent operation, credentials and research charges, selections and failure handling. `refresh-shows` saves retained data with failure indicators even after a partial Trakt failure; the lower-level `sync` and offline `snapshot` commands also remain available separately. Local changes can be reviewed, committed and pushed to `main` for publication. Actions also provides a six-hourly Trakt refresh after environment-secret setup, and a weekly production refresh whose schedule remains commented out. Both rebuild and publish changed public data, including successful-check times. A visitor cannot trigger refresh or publication.
+The [maintenance guide](maintenance.md) explains each independent operation, credentials and research charges, selections and failure handling. `refresh-shows` saves retained data with failure indicators even after a partial Trakt failure; the lower-level `sync` and offline `snapshot` commands also remain available separately. Local changes can be reviewed, committed and pushed to `main` for publication. Actions also provides a six-hourly Trakt refresh after environment-secret setup, and a weekly production refresh. Production also republishes the calendar after unchanged research runs; Trakt publishes changed public data, including successful-check times. A visitor cannot trigger refresh or publication.
 
 `build` also reads `data/statuses.json`. Research and edit that file separately to refresh status information; Trakt sync does not check those sources. Unknown shows remain unknown, and invalid status data aborts the build before replacing the previous export.
 
 ## GitHub Pages publication
 
-The workflow is `.github/workflows/pages.yml`. It runs on pushes to `main`, pull requests, and manual dispatch. Both push and PR runs execute the offline tests, syntax checks and a credential-free build. Only a main-branch push or manual main-branch run uploads the five files in `site/dist` and deploys them. PRs have no Pages deployment permissions.
+The workflow is `.github/workflows/pages.yml`. It runs on pushes to `main`, pull requests, and manual dispatch. Both push and PR runs execute the offline tests, syntax checks and a credential-free build. Only a main-branch push or manual main-branch run uploads the six files in `site/dist` and deploys them. PRs have no Pages deployment permissions.
 
 Actions are pinned to verified commit SHAs. Build jobs have read-only repository access. Only the deployment job receives `pages: write` and `id-token: write`, using the `github-pages` environment and GitHub's standard upload/deploy actions. There are no Trakt secrets or private-cache artifacts in Actions. A failed test or invalid snapshot leaves the previous successful deployment intact.
 
 The repository's Pages source is **GitHub Actions** (`build_type: workflow`). The site inherits the account's existing `davorg.dev` domain, so the project URL is `https://davorg.dev/myshows/`. Do not add a repository `CNAME` file for `davorg.dev`; that domain belongs to the existing account site. Relative asset/home links work below `/myshows/` as well as in a local root preview.
 
 Publication happens automatically after a user push. The Actions run and the `github-pages` environment report the deployment URL and failures. Both refresh workflows explicitly dispatch Pages after saving changed public data, because bot-token pushes do not trigger the push workflow. Rerunning Pages alone does not make source-check dates newer.
+
+## Release calendar
+
+The page links to a subscribable ICS feed at:
+
+`https://davorg.dev/myshows/f27d2ce4-789f-477a-9c4e-1ea4ed8f6c67.ics`
+
+Add this HTTPS URL using your calendar app's **subscribe/add calendar from URL** option. Downloading/importing the file once will not receive later changes. Calendar applications choose their own refresh intervals, so updates may take time to appear.
+
+Only upcoming, confirmed exact-day drops with explicit UK release evidence are included. Each all-day entry includes sources, the evidence-check date and the region; no release time is invented. Season premieres can appear without an episode breakdown, and individual episodes or batches appear only when their dates and numbers are sourced. There is no inferred weekly recurrence, month/year/window conversion or import of watched history.
+
+The stable filename UUID and region are in `data/calendar.json`; UK is stored as `GB`. `build`, `rebuild-site` and `refresh-production` accept `--calendar /path/to/config.json`. Another feed can have its own UUID and region, ready for future per-user settings. The current feed is public like this dashboard; the UUID is an address identifier, not authentication. Rotating it changes the subscription URL and requires a clean output directory.
+
+Every Pages build generates the feed offline from saved facts and the selected watchlist. The production workflow requests a fresh Pages build after every research run, even with unchanged source data, so passed dates are removed. Trakt changes also rebuild the feed so it follows current list membership. Stable event UIDs use feed/show/season/episode identity rather than the announced date or research fact ID, allowing a date correction to update an existing subscription entry. Equally recent contradictory dates for a drop are omitted.
+
+See [calendar eligibility and the schedule format](status-updates.md#calendar-eligibility). `myshows/calendar.py` produces UTF-8 [iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html) with CRLF endings, folded lines and exclusive all-day end dates. Empty calendars remain valid when nothing qualifies. Export failures preserve the previous public files.
 
 ## Sharing previews
 

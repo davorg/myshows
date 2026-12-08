@@ -43,6 +43,37 @@ def release_value(value, precision):
     return value
 
 
+def release_schedules(value):
+    """Only explicit regional dates; never expand a premiere into weekly episodes."""
+    if not isinstance(value, list):
+        raise ValueError
+    result, regions = [], set()
+    for schedule in value:
+        region = schedule["region"]
+        drops = schedule["drops"]
+        if (not re.fullmatch(r"[A-Z]{2}", region) or region in regions
+                or not isinstance(drops, list) or not 1 <= len(drops) <= 100):
+            raise ValueError
+        regions.add(region)
+        normalized, seen = [], set()
+        for drop in drops:
+            when = release_value(drop["date"], "day")
+            if date.fromisoformat(when) == date.max:
+                raise ValueError
+            episodes = drop["episodes"]
+            if (not isinstance(episodes, list) or len(episodes) > 100
+                    or any(type(e) is not int or e < 1 for e in episodes)
+                    or len(set(episodes)) != len(episodes)):
+                raise ValueError
+            keys = set(episodes) if episodes else {"season-release"}
+            if seen & keys:
+                raise ValueError
+            seen.update(keys)
+            normalized.append({"date": when, "episodes": sorted(episodes)})
+        result.append({"region": region, "drops": normalized})
+    return result
+
+
 def validate_statuses(document):
     try:
         if type(document["schema_version"]) is not int or document["schema_version"] != 1 or not isinstance(document["shows"], dict):
@@ -78,6 +109,11 @@ def validate_statuses(document):
                     value["release"] = {"precision": release["precision"],
                         "value": release_value(release["value"], release["precision"]),
                         "region": text(release["region"])}
+                    if "schedules" in release:
+                        schedules = release_schedules(release["schedules"])
+                        if schedules and release["precision"] != "day":
+                            raise ValueError
+                        value["release"]["schedules"] = schedules
                 facts.append(value)
             lead = record["lead"]
             if lead not in identifiers:

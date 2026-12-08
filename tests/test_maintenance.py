@@ -66,6 +66,25 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(result["facts"][0]["checked_on"], date.today().isoformat())
         self.assertNotIn("release", result["facts"][1])
 
+    def test_researched_episode_dates_survive_validation_and_withdrawal_removes_calendar_data(self):
+        value = response()
+        content = value["output"][1]["content"][0]
+        researched = json.loads(content["text"])
+        release = researched["facts"][0]["release"]
+        release.update(precision="day", value="2027-03-01", schedules=[{"region": "GB", "drops": [
+            {"date": "2027-03-01", "episodes": [1, 2]}, {"date": "2027-03-08", "episodes": [3]}]}])
+        content["text"] = json.dumps(researched)
+        record = parse_research(value, 123, date.today())
+        self.assertEqual(record["facts"][0]["release"]["schedules"], release["schedules"])
+        withdrawn = deepcopy(record)
+        withdrawn["facts"][0]["release"] = {"precision": "window", "value": "Delayed", "region": "UK", "schedules": []}
+        merged = merge_record(record, withdrawn)
+        self.assertEqual(merged["facts"][0]["release"]["schedules"], [])
+        release["schedules"][0]["drops"][0]["date"] = "2027-02-30"
+        content["text"] = json.dumps(researched)
+        with self.assertRaises(AppError):
+            parse_research(value, 123, date.today())
+
     def test_old_premiere_cannot_hide_supported_next_season_facts(self):
         value = response()
         content = value["output"][1]["content"][0]
@@ -114,6 +133,7 @@ class ResearchTests(unittest.TestCase):
         self.assertNotIn("secret-key", json.dumps(payload))
         self.assertEqual(payload["tool_choice"], "required")
         self.assertFalse(payload["store"])
+        self.assertEqual(json.loads(payload["input"])["calendar_regions"], ["GB"])
         self.assertLessEqual(payload["max_tool_calls"], 8)
         self.assertEqual(payload["text"]["format"]["type"], "json_schema")
 

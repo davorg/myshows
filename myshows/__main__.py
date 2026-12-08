@@ -12,6 +12,7 @@ from .progress import display, overview
 from .snapshot import load_snapshot, write_snapshot
 from .state import AppError, Cache, State
 from .status import DEFAULT_STATUSES, load_statuses
+from .calendar import DEFAULT_CALENDAR, load_calendar
 from .trakt import Trakt
 from .maintenance import add_commands, run_command
 
@@ -56,6 +57,7 @@ def main(argv=None):
             inputs.add_argument("--snapshot", help="Public watchlist JSON; requires no credentials or cache.")
             command.add_argument("--output", default="site/dist", help="Public output directory (default: site/dist).")
             command.add_argument("--statuses", default=str(DEFAULT_STATUSES), help="Sourced status JSON file.")
+            command.add_argument("--calendar", default=str(DEFAULT_CALENDAR), help="Calendar UUID and region JSON file.")
         else:
             command.add_argument("--list", required=True, dest="list_id", help="Trakt custom list ID or slug.")
             if name == "snapshot":
@@ -68,7 +70,7 @@ def main(argv=None):
             return run_command(args)
         if args.command == "build" and args.snapshot:
             report = load_snapshot(args.snapshot)
-            snapshot = export_dashboard(report, args.output, args.state_dir, load_statuses(args.statuses))
+            snapshot = export_dashboard(report, args.output, args.state_dir, load_statuses(args.statuses), load_calendar(args.calendar))
             print(f"Built public dashboard with {len(snapshot['shows'])} shows in {args.output}.")
             return 0
         state = State(args.state_dir)
@@ -114,7 +116,7 @@ def main(argv=None):
                 finally:
                     cache.close()
                 if args.command == "build":
-                    snapshot = export_dashboard(report, args.output, state.directory, load_statuses(args.statuses))
+                    snapshot = export_dashboard(report, args.output, state.directory, load_statuses(args.statuses), load_calendar(args.calendar))
                     print(f"Built public dashboard with {len(snapshot['shows'])} shows in {args.output}.")
                 elif args.command == "snapshot":
                     snapshot = write_snapshot(report, args.output, state.directory)

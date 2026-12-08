@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from .state import AppError
 from .status import display_status
+from .calendar import calendar_filename, load_calendar, region_label, render_calendar, validate_calendar
 
 ASSETS = Path(__file__).with_name("web")
 PUBLIC_FILES = {"index.html", "dashboard.css", "dashboard.js", "robots.txt", "og-image.png"}
@@ -61,13 +62,16 @@ def public_snapshot(report, statuses=None):
             "list_refresh_failed": bool(listing["error"]), "shows": shows}
 
 
-def export_dashboard(report, directory, private_directory, statuses=None):
+def export_dashboard(report, directory, private_directory, statuses=None, calendar_config=None):
+    calendar_config = load_calendar() if calendar_config is None else validate_calendar(calendar_config)
+    feed_name = calendar_filename(calendar_config)
+    public_files = PUBLIC_FILES | {feed_name}
     destination = Path(directory).expanduser().resolve()
     private = Path(private_directory).resolve()
     if destination == private or destination.is_relative_to(private) or private.is_relative_to(destination):
         raise AppError("Export to a separate public directory outside the private state directory.")
     if destination.exists():
-        if not destination.is_dir() or any(p.name not in PUBLIC_FILES or not p.is_file() or p.is_symlink()
+        if not destination.is_dir() or any(p.name not in public_files or not p.is_file() or p.is_symlink()
                                            for p in destination.iterdir()):
             raise AppError("Dashboard output must be empty or contain only previously exported dashboard files.")
     snapshot = public_snapshot(report, statuses)
@@ -75,16 +79,19 @@ def export_dashboard(report, directory, private_directory, statuses=None):
     payload = json.dumps(snapshot, ensure_ascii=True).replace("<", "\\u003c").replace(
         ">", "\\u003e").replace("&", "\\u0026")
     template = (ASSETS / "index.html").read_text()
-    html = template.replace("__MYSHOWS_DATA__", payload)
+    html = template.replace("__MYSHOWS_CALENDAR__", feed_name).replace(
+        "__MYSHOWS_CALENDAR_REGION__", region_label(calendar_config)).replace("__MYSHOWS_DATA__", payload)
+    calendar = render_calendar(report, statuses, calendar_config)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
         staging = Path(temporary)
         (staging / "index.html").write_text(html)
+        (staging / feed_name).write_bytes(calendar)
         for name in PUBLIC_FILES - {"index.html"}:
             shutil.copyfile(ASSETS / name, staging / name)
         destination.mkdir(exist_ok=True)
         # Install index last, so visitors never see a page without its assets.
-        for name in sorted(PUBLIC_FILES - {"index.html"}):
+        for name in sorted(public_files - {"index.html"}):
             (staging / name).replace(destination / name)
         (staging / "index.html").replace(destination / "index.html")
     return snapshot

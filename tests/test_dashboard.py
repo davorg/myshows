@@ -13,6 +13,7 @@ from myshows.dashboard import PUBLIC_FILES, export_dashboard, public_snapshot
 from myshows.progress import overview
 from myshows.state import AppError, Cache, State
 from myshows.trakt import Trakt
+from myshows.calendar import calendar_filename, load_calendar
 
 
 def report():
@@ -76,7 +77,7 @@ class DashboardTests(unittest.TestCase):
         parser.feed((output / "index.html").read_text())
         self.assertEqual(len(parser.scripts), 4)
         self.assertEqual(json.loads(parser.data)["shows"][0]["title"], title)
-        self.assertEqual({p.name for p in output.iterdir()}, PUBLIC_FILES)
+        self.assertEqual({p.name for p in output.iterdir()}, PUBLIC_FILES | {calendar_filename(load_calendar())})
         self.assertNotIn("__MYSHOWS_DATA__", (output / "index.html").read_text())
 
     def test_export_rejects_private_and_unrelated_output_directories(self):

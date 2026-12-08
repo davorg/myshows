@@ -14,6 +14,7 @@ from .state import AppError, Cache, State
 from .status import DEFAULT_STATUSES, display_status, load_statuses, validate_statuses
 from .storage import write_json
 from .trakt import API_URL, Trakt
+from .calendar import DEFAULT_CALENDAR, load_calendar
 
 
 def positive(value):
@@ -37,6 +38,7 @@ def add_commands(commands):
         command.add_argument("--state-dir", default=argparse.SUPPRESS, help="Private state directory.")
         command.add_argument("--snapshot", default="data/watchlist.json")
         command.add_argument("--statuses", default=str(DEFAULT_STATUSES))
+        command.add_argument("--calendar", default=str(DEFAULT_CALENDAR), help="Calendar UUID and region JSON file.")
         if name == "rebuild-site":
             command.add_argument("--output", default="site/dist")
         else:
@@ -49,7 +51,8 @@ def add_commands(commands):
 
 def run_command(args):
     if args.command == "rebuild-site":
-        result = export_dashboard(load_snapshot(args.snapshot), args.output, args.state_dir, load_statuses(args.statuses))
+        result = export_dashboard(load_snapshot(args.snapshot), args.output, args.state_dir,
+                                  load_statuses(args.statuses), load_calendar(args.calendar))
         print(f"Built public dashboard with {len(result['shows'])} shows in {args.output}.")
         return 0
     if args.command == "refresh-production":
@@ -135,7 +138,7 @@ def refresh_production(args):
         print(f"  {show['ids']['trakt']}: {show['title']}")
     if args.dry_run or not shows:
         return 0
-    researcher = Researcher(model=args.model)
+    researcher = Researcher(model=args.model, calendar_regions=(load_calendar(args.calendar)["region"],))
     state = State(args.state_dir)
     with state.lock():
         researcher.on_response = lambda identifier, result: write_json(

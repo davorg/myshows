@@ -46,11 +46,13 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: scripts/refresh-production
-      - name: Publish changed statuses and rebuild the website
+      - name: Publish statuses, release calendar and website
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: .github/scripts/publish-refresh.sh data/statuses.json
+        # Rebuild the calendar even when no source data changed (for example,
+        # to remove passed dates), without creating an empty data commit.
+        run: .github/scripts/publish-refresh.sh data/statuses.json --rebuild-unchanged
       - name: Report incomplete research
         if: steps.research.outcome == 'failure'
         run: |

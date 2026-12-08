@@ -48,9 +48,25 @@ class PublishRefreshTests(unittest.TestCase):
         path.write_text("#!/bin/sh\nset -eu\n" + body)
         path.chmod(0o700)
 
-    def publish(self, filename, failure=""):
-        return subprocess.run([str(SCRIPT), filename], cwd=self.work, env={**self.environment, "PUBLISH_TEST_FAIL": failure},
+    def publish(self, filename, failure="", rebuild_unchanged=False):
+        command = [str(SCRIPT), filename] + (["--rebuild-unchanged"] if rebuild_unchanged else [])
+        return subprocess.run(command, cwd=self.work, env={**self.environment, "PUBLISH_TEST_FAIL": failure},
                               capture_output=True, text=True)
+
+    def test_research_can_republish_calendar_without_an_empty_data_commit(self):
+        result = self.publish("data/statuses.json", rebuild_unchanged=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.log.read_text().splitlines(), ["tests", "build", "gh workflow run pages.yml --ref main"])
+        self.assertEqual(self.git(self.work, "rev-parse", "HEAD"), self.initial)
+        self.assertEqual(self.output.read_text().strip(), "changed=false")
+
+    def test_failed_unchanged_calendar_validation_does_not_dispatch(self):
+        for failure in ("tests", "build"):
+            with self.subTest(failure=failure):
+                self.log.write_text("")
+                self.assertNotEqual(self.publish("data/statuses.json", failure, rebuild_unchanged=True).returncode, 0)
+                self.assertNotIn("gh ", self.log.read_text())
+                self.assertEqual(self.git(self.remote, "rev-parse", "main"), self.initial)
 
     def test_no_change_skips_tests_build_commit_and_dispatch(self):
         for filename in ("data/watchlist.json", "data/statuses.json"):

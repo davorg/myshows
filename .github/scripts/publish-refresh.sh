@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$#" -ne 1 ]; then
-  echo "Usage: publish-refresh.sh data/watchlist.json|data/statuses.json" >&2
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ] || { [ "$#" -eq 2 ] && [ "$2" != --rebuild-unchanged ]; }; then
+  echo "Usage: publish-refresh.sh data/watchlist.json|data/statuses.json [--rebuild-unchanged]" >&2
   exit 2
 fi
 case "$1" in
@@ -12,7 +12,11 @@ case "$1" in
 esac
 file="$1"
 
-if git diff --quiet -- "$file"; then
+changed=false
+if ! git diff --quiet -- "$file"; then
+  changed=true
+fi
+if [ "$changed" = false ] && [ "${2:-}" != --rebuild-unchanged ]; then
   echo "changed=false" >> "$GITHUB_OUTPUT"
   echo "No saved-data changes; skipping website rebuild and publication."
   exit 0
@@ -22,13 +26,15 @@ fi
 python3 -m unittest discover -s tests -v
 scripts/rebuild-site
 
-git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add -- "$file"
-git commit -m "$message"
-git pull --rebase origin main
-git push origin HEAD:main
-echo "changed=true" >> "$GITHUB_OUTPUT"
+if [ "$changed" = true ]; then
+  git config user.name "github-actions[bot]"
+  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  git add -- "$file"
+  git commit -m "$message"
+  git pull --rebase origin main
+  git push origin HEAD:main
+fi
+echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
 # GITHUB_TOKEN pushes do not trigger the Pages push workflow.
 gh workflow run pages.yml --ref main
