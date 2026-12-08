@@ -32,7 +32,7 @@ Start with a smaller usable version of the planned dashboard:
 
 UK streaming integration and richer production timelines can follow. Basic status information must be present in the MVP. The availability investigation can proceed alongside this work without blocking it.
 
-The dashboard also publishes a [subscription calendar](docs/dashboard.md#release-calendar) of confirmed exact-day UK episode drops. Its stable UUID filename and region are configured independently in `data/calendar.json`, ready for future per-user feeds. Only explicitly sourced regional schedules qualify; no weekly recurrence or date is inferred from a broad release window.
+The dashboard also publishes a [subscription calendar](docs/dashboard.md#release-calendar) of confirmed exact-day episode drops, preferring UK dates and otherwise assuming worldwide release. Its stable UUID filename and region are configured independently in `data/calendar.json`, ready for future per-user feeds. The calendar labels worldwide assumptions while preserving the actual regional evidence. Reported dates and broad release windows remain excluded; no weekly recurrence is inferred.
 
 ### MVP boundaries
 

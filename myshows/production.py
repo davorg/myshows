@@ -68,13 +68,17 @@ need to find every production stage; one official next-season renewal or release
 For the requested calendar_regions, also capture explicit episode-drop dates in release.schedules.
 Use ISO two-letter regions (GB for the UK). Only include a regional schedule when confirmed sources
 explicitly support release in that region on those exact calendar dates. Do not treat a US date, a global
-announcement without verified local timing, or 'UK timing unverified' as a GB schedule. Use schedules: []
-when no such evidence exists, including all reported or imprecise releases. Never extrapolate weekly
+announcement without verified local timing, or 'UK timing unverified' as a GB schedule. When local timing
+is unverified, preserve any explicitly sourced schedule for its actual announced country (such as US).
+Use schedules: [] when no explicit schedule exists, including all reported or imprecise releases. A
+confirmed exact release.value can still be retained without an episode breakdown. Never extrapolate weekly
 episodes, infer a finale date or convert timezones without evidence. Each drop lists its exact date and
 the supported episode numbers; use episodes: [] for a confirmed season release with no verified episode
 breakdown. Include the premiere and later scheduled batches independently when the sources specify them.
 Keep previously verified dates/episodes consistent unless newer evidence changes them. Every drop must
 be supported by that fact's cited sources opened in this request. These are schedules, not airing guesses.
+The calendar separately assumes an announced date applies worldwide when no local date is recorded;
+this is a display policy, not evidence of UK availability. Never fabricate a GB schedule for it.
 """
 
 

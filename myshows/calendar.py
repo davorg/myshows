@@ -1,4 +1,4 @@
-"""Subscription calendars from explicit, confirmed regional episode schedules."""
+"""Confirmed release calendars: prefer local dates, otherwise assume worldwide."""
 
 from datetime import date, datetime, timedelta, timezone
 import json
@@ -73,34 +73,45 @@ def render_calendar(report, statuses, config, *, today=None, now=None):
             release = fact["release"]
             if release["precision"] != "day":
                 continue
-            for schedule in release.get("schedules", []):
-                if schedule["region"] != config["region"]:
-                    continue
+            schedules = release.get("schedules", [])
+            if not schedules:
+                # A confirmed exact release date is useful even before an
+                # episode breakdown or explicit local schedule is available.
+                schedules = [{"region": None, "drops": [{"date": release["value"], "episodes": []}]}]
+            for schedule in schedules:
+                local = schedule["region"] == config["region"]
+                announced_region = schedule["region"] or release["region"]
                 for drop in schedule["drops"]:
                     episodes = tuple(drop["episodes"])
                     key = (identifier, fact["season"], episodes)
-                    candidates.setdefault(key, []).append((fact, show["title"], drop))
+                    candidates.setdefault(key, []).append((local, fact, show["title"], drop, announced_region))
 
     events = []
+    # Local evidence outranks a worldwide assumption, even when the foreign
+    # announcement was checked more recently. Freshness breaks ties within scope.
+    ranks = {key: max((local, fact["checked_on"]) for local, fact, _, _, _ in choices)
+             for key, choices in candidates.items()}
     episode_groups = {}
     for key in candidates:
         identifier, season, episodes = key
-        for episode in episodes:
+        # A season release with unknown episode numbers also competes with an
+        # explicit first-episode batch, avoiding two premiere entries.
+        for episode in episodes or (1,):
             episode_groups.setdefault((identifier, season, episode), set()).add(key)
     for (identifier, season, episodes), choices in candidates.items():
-        newest = max(fact["checked_on"] for fact, _, _ in choices)
+        rank = ranks[(identifier, season, episodes)]
         # Different batches containing the same episode cannot both be emitted.
         # Prefer a newer grouping; omit equally recent incompatible groupings.
-        overlaps = set().union(*(episode_groups[(identifier, season, e)] for e in episodes)) if episodes else set()
+        overlaps = set().union(*(episode_groups[(identifier, season, e)] for e in episodes or (1,)))
         overlaps.discard((identifier, season, episodes))
-        if any(max(fact["checked_on"] for fact, _, _ in candidates[key]) >= newest for key in overlaps):
+        if any(ranks[key] >= rank for key in overlaps):
             continue
-        choices = [choice for choice in choices if choice[0]["checked_on"] == newest]
+        choices = [choice for choice in choices if (choice[0], choice[1]["checked_on"]) == rank]
         # Equally recent contradictory dates are not a solid expectation.
-        if len({drop["date"] for _, _, drop in choices}) != 1:
+        if len({drop["date"] for _, _, _, drop, _ in choices}) != 1:
             continue
-        fact, title, drop = choices[0]
-        if date.fromisoformat(drop["date"]) < today:
+        local, fact, title, drop, announced_region = choices[0]
+        if date.fromisoformat(drop["date"]) < today or drop["date"] == date.max.isoformat():
             continue
         episode_key = ",".join(map(str, episodes)) if episodes else "season-release"
         uid = uuid5(UUID(config["id"]), f"trakt:{identifier}:season:{season}:{episode_key}")
@@ -109,9 +120,12 @@ def render_calendar(report, statuses, config, *, today=None, now=None):
             summary = f"{title} — S{season:02d}{episode_label}"
         else:
             summary = f"{title} — season {season} release"
+        regional_note = (f"Release region: {region_label(config)} (explicitly confirmed)." if local else
+                         f"Calendar assumption: this confirmed date is treated as worldwide; no separate "
+                         f"{region_label(config)} date is available. Announced region: {announced_region}.")
         description = "\n".join([
             fact["headline"], fact["detail"],
-            f"Release region: {region_label(config)}. All-day entry; no release time is inferred.",
+            regional_note, "All-day entry; no release time is inferred.",
             f"Evidence checked: {fact['checked_on']}",
             "Sources:", *[f"{s['name']}: {s['url']}" for s in fact["sources"]],
         ])

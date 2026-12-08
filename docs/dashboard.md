@@ -61,7 +61,7 @@ The page links to a subscribable ICS feed at:
 
 Add this HTTPS URL using your calendar app's **subscribe/add calendar from URL** option. Downloading/importing the file once will not receive later changes. Calendar applications choose their own refresh intervals, so updates may take time to appear.
 
-Only upcoming, confirmed exact-day drops with explicit UK release evidence are included. Each all-day entry includes sources, the evidence-check date and the region; no release time is invented. Season premieres can appear without an episode breakdown, and individual episodes or batches appear only when their dates and numbers are sourced. There is no inferred weekly recurrence, month/year/window conversion or import of watched history.
+Only upcoming, confirmed exact-day drops are included. An explicitly recorded UK date takes priority; otherwise an announced date from any region is assumed worldwide for this calendar. Each all-day entry includes sources, the evidence-check date, the announced region and any worldwide assumption; no release time is invented. Season premieres can appear without an episode breakdown, and individual episodes or batches appear only when their dates and numbers are sourced. There is no inferred weekly recurrence, month/year/window conversion or import of watched history.
 
 The stable filename UUID and region are in `data/calendar.json`; UK is stored as `GB`. `build`, `rebuild-site` and `refresh-production` accept `--calendar /path/to/config.json`. Another feed can have its own UUID and region, ready for future per-user settings. The current feed is public like this dashboard; the UUID is an address identifier, not authentication. Rotating it changes the subscription URL and requires a clean output directory.
 

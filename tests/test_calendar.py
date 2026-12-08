@@ -46,11 +46,9 @@ def uids(value):
 
 
 class CalendarTests(unittest.TestCase):
-    def test_only_explicit_confirmed_regional_dates_are_calendar_entries(self):
+    def test_only_confirmed_exact_dates_are_calendar_entries(self):
         for mutate in (
             lambda f: f.update(confidence="reported"),
-            lambda f: f["release"].pop("schedules"),
-            lambda f: f["release"]["schedules"][0].update(region="US"),
             lambda f: f["release"].update(precision="month", value="2027-03", schedules=[]),
             lambda f: f["release"].update(precision="year", value="2027", schedules=[]),
             lambda f: f["release"].update(precision="window", value="Spring 2027", schedules=[]),
@@ -64,6 +62,83 @@ class CalendarTests(unittest.TestCase):
         shows = report()
         shows["shows"][0]["ids"]["trakt"] = 999
         self.assertNotIn(b"BEGIN:VEVENT", render(scheduled_document(), shows=shows))
+
+    def test_confirmed_date_without_a_local_schedule_is_assumed_worldwide(self):
+        for schedules in (None, []):
+            value = scheduled_document()
+            release = value["shows"]["123"]["facts"][0]["release"]
+            release["region"] = "Netflix; UK timing unverified"
+            if schedules is None:
+                release.pop("schedules")
+            else:
+                release["schedules"] = schedules
+            with self.subTest(schedules=schedules):
+                text = unfolded(render(value))
+                self.assertEqual(text.count("BEGIN:VEVENT"), 1)
+                self.assertIn("DTSTART;VALUE=DATE:20270301", text)
+                self.assertIn("SUMMARY:A Test Show — season 2 release", text)
+                self.assertIn("treated as worldwide", text)
+                self.assertIn("Netflix\\; UK timing unverified", text)
+                self.assertEqual(release["region"], "Netflix; UK timing unverified")
+
+    def test_foreign_episode_schedule_is_used_with_an_explicit_assumption(self):
+        value = scheduled_document()
+        value["shows"]["123"]["facts"][0]["release"]["schedules"][0]["region"] = "US"
+        text = unfolded(render(value))
+        self.assertEqual(text.count("BEGIN:VEVENT"), 2)
+        self.assertIn("DTSTART;VALUE=DATE:20270308", text)
+        self.assertIn("Announced region: US", text)
+        self.assertIn("treated as worldwide", text)
+
+    def test_explicit_local_dates_outrank_newer_foreign_dates_without_changing_uids(self):
+        value = scheduled_document()
+        original = render(value)
+        record = value["shows"]["123"]
+        foreign = deepcopy(record["facts"][0])
+        foreign.update(id="us-schedule", checked_on="2026-11-08")
+        foreign["release"]["schedules"][0]["region"] = "US"
+        foreign["release"]["schedules"][0]["drops"][0]["date"] = "2027-03-02"
+        record["facts"].append(foreign)
+        text = unfolded(render(value))
+        self.assertEqual(set(uids(render(value))), set(uids(original)))
+        self.assertIn("DTSTART;VALUE=DATE:20270301", text)
+        self.assertNotIn("DTSTART;VALUE=DATE:20270302", text)
+        self.assertNotIn("treated as worldwide", text)
+
+    def test_separate_local_premiere_replaces_generic_worldwide_fallback(self):
+        value = scheduled_document()
+        record = value["shows"]["123"]
+        fallback = deepcopy(record["facts"][0])
+        fallback.update(id="generic-release", checked_on="2026-11-08")
+        fallback["release"].update(value="2027-03-02", schedules=[])
+        record["facts"].append(fallback)
+        text = unfolded(render(value))
+        self.assertEqual(text.count("BEGIN:VEVENT"), 2)
+        self.assertNotIn("SUMMARY:A Test Show — season 2 release", text)
+        self.assertIn("DTSTART;VALUE=DATE:20270301", text)
+
+    def test_local_date_can_replace_a_fallback_without_changing_event_uid(self):
+        value = scheduled_document()
+        fact = value["shows"]["123"]["facts"][0]
+        fact["release"]["schedules"] = []
+        original = render(value)
+        fact["release"]["schedules"] = [{"region": "GB", "drops": [{"date": "2027-03-02", "episodes": []}]}]
+        revised = render(value)
+        self.assertEqual(uids(original), uids(revised))
+        self.assertIn("DTSTART;VALUE=DATE:20270302", unfolded(revised))
+        self.assertNotIn("treated as worldwide", unfolded(revised))
+
+    def test_passed_local_dates_do_not_resurrect_a_future_foreign_fallback(self):
+        value = scheduled_document()
+        record = value["shows"]["123"]
+        foreign = deepcopy(record["facts"][0])
+        foreign.update(id="foreign", checked_on="2026-11-08")
+        foreign["release"]["schedules"][0]["region"] = "US"
+        record["facts"][0]["release"]["schedules"][0]["drops"][0]["date"] = "2026-12-01"
+        record["facts"].append(foreign)
+        text = unfolded(render(value))
+        self.assertEqual(text.count("BEGIN:VEVENT"), 1)
+        self.assertNotIn("DTSTART;VALUE=DATE:20270301", text)
 
     def test_batches_and_single_episodes_use_all_day_dates_without_recurrence(self):
         calendar = render(scheduled_document())
@@ -216,8 +291,8 @@ class CalendarTests(unittest.TestCase):
             self.assertEqual(result, 0)
             calendar = (root / "public" / calendar_filename(config)).read_bytes()
             self.assertIn(b"X-WR-CALNAME:My Shows (US)", calendar)
-            self.assertNotIn(b"BEGIN:VEVENT", calendar)
-            self.assertIn("Confirmed US dates only", (root / "public/index.html").read_text())
+            self.assertEqual(calendar.count(b"BEGIN:VEVENT"), 2)
+            self.assertIn("US dates take priority", (root / "public/index.html").read_text())
             self.assertFalse((root / "private").exists())
 
     def test_invalid_configuration_preserves_an_existing_export(self):

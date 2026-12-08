@@ -16,7 +16,7 @@ Each show record contains a list of independent `facts` and a `lead` identifying
 - `checked_on`: the date this evidence was actually reviewed, not the latest export date.
 - `sources`: one or more source names, HTTPS URLs and publication dates where known. Unknown publication dates are `null`.
 - For releases, `release` contains `precision` (`day`, `month`, `year` or `window`), the original `value`, and the announced `region`.
-- Releases may also contain `schedules`: explicit regional episode-drop dates used by the subscription calendar. Each schedule has an ISO two-letter `region` (`GB` for the UK) and `drops`, each containing an exact `date` and a list of `episodes`. An empty episode list means a confirmed season release whose episode breakdown is unknown. Older records without this field remain valid but do not supply calendar dates.
+- Releases may also contain `schedules`: explicit regional episode-drop dates used by the subscription calendar. Each schedule has an ISO two-letter `region` (`GB` for the UK) and `drops`, each containing an exact `date` and a list of `episodes`. An empty episode list means a confirmed season release whose episode breakdown is unknown. Older records without this field remain valid; a confirmed exact release date can supply a generic season-release calendar entry through the worldwide fallback.
 
 Example: Rivals has a season-two return-date assertion and a separate season-three renewal assertion. Starfleet Academy has a forthcoming season-two window, a cancellation outcome, and a dated post-production milestone. None of these facts overwrites another merely because it is a different kind of status.
 
@@ -36,7 +36,7 @@ Only advance `checked_on` after reviewing the evidence. Editing styling, syncing
 
 ## Calendar eligibility
 
-Calendar entries require a `confirmed` release with `day` precision and a matching explicitly verified regional schedule. Reported dates, month/year/windows and release descriptions such as “UK timing unverified” do not qualify on their own. The research prompt asks for the feed's configured region and returns an empty schedule list when local timing cannot be verified. Do not infer UK dates from US dates, or manufacture a weekly recurrence from a season premiere.
+Calendar entries require a `confirmed` release with `day` precision. Prefer a matching explicitly verified regional schedule; otherwise treat a confirmed announced date (including a US date) as worldwide for the calendar. The event description labels that assumption and retains the source's announced region. “UK timing unverified” therefore does not exclude an otherwise confirmed exact date. Reported dates and month/year/windows still do not qualify. This is an owner-requested calendar policy: do not relabel source metadata as verified UK evidence, invent local dates in the research output, or manufacture a weekly recurrence from a premiere.
 
 For example, this release permits one season-release entry and a separately evidenced later episode batch:
 
@@ -52,7 +52,7 @@ For example, this release permits one season-release entry and a separately evid
 }
 ```
 
-This is illustrative data. Both dates and episode numbers must be supported by that fact's sources. Numbers must be positive and unique within a regional schedule; invalid dates, duplicate region schedules and dates that only specify a month are rejected. A subsequent release update with an empty schedule removes its former calendar dates. Equally recent conflicting dates for the same drop are omitted rather than guessed.
+This is illustrative data. Both dates and episode numbers must be supported by that fact's sources. Numbers must be positive and unique within a regional schedule; invalid dates, duplicate region schedules and dates that only specify a month are rejected. Removing an exact date or its confirmed status withdraws the calendar entry. An empty schedule list removes episode-specific information but can still supply the confirmed release.value as a generic season release through the worldwide fallback. Explicit local dates outrank fallback dates regardless of which was checked more recently, including across differently grouped premiere batches. Equally recent conflicting dates for the same drop are omitted rather than guessed.
 
 ## Update and publish
 
